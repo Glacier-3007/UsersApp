@@ -1,8 +1,9 @@
 using UsersApp.Api.Repositories;
 using UsersApp.Api.Services;
-// DANG KY DEPENDENCY INJECTION
+
 var builder = WebApplication.CreateBuilder(args);
 
+// DANG KY DEPENDENCY INJECTION
 builder.Services.AddScoped<IUsersRepository, UsersRepository>();
 builder.Services.AddScoped<UsersService>();
 
@@ -11,6 +12,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
 //MIDDLEWARE PIPELINE
 if (app.Environment.IsDevelopment())
 {
